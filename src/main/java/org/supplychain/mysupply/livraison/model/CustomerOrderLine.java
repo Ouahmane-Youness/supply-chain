@@ -14,8 +14,8 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "customer_order_lines")
 @Data
-@EqualsAndHashCode(callSuper = true, exclude = {"customerOrder", "product"})
-@ToString(exclude = {"customerOrder", "product"})
+@EqualsAndHashCode(callSuper = true, exclude = { "customerOrder", "product" })
+@ToString(exclude = { "customerOrder", "product" })
 @NoArgsConstructor
 @AllArgsConstructor
 public class CustomerOrderLine extends BaseEntity {
@@ -40,4 +40,5 @@ public class CustomerOrderLine extends BaseEntity {
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalPrice;
+
 }

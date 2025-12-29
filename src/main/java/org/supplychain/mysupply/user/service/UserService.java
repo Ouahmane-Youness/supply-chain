@@ -1,8 +1,10 @@
 package org.supplychain.mysupply.user.service;
 
 
+import ch.qos.logback.classic.encoder.JsonEncoder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,17 +22,20 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserResponseDTO createUser(UserDTO userDTO)
-    {
-        if(userRepository.existsByEmail(userDTO.getEmail()))
-        {
+    public UserResponseDTO createUser(UserDTO userDTO) {
+        if(userRepository.existsByEmail(userDTO.getEmail())) {
             throw new RuntimeException("Email already exists: " + userDTO.getEmail());
         }
+
         User user = userMapper.toEntity(userDTO);
+        user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
+
         User savedUser = userRepository.save(user);
         return userMapper.toResponseDTO(savedUser);
     }
+
 
     @Transactional(readOnly = true)
     public UserResponseDTO getUserById(Long id)

@@ -44,15 +44,9 @@ public class Product extends BaseEntity {
     @Column(nullable = false)
     private String unit;
 
-
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     private List<BillOfMaterial> billOfMaterials = new ArrayList<>();
 
     @OneToMany(mappedBy = "product")
     private List<ProductionOrder> productionOrders = new ArrayList<>();
-
-
-
-
-
 }
