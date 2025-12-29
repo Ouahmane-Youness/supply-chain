@@ -1,19 +1,14 @@
 package org.supplychain.mysupply.user.model;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.supplychain.mysupply.security.model.RefreshToken;
 import org.supplychain.mysupply.user.enums.Role;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
-@Table(name="users")
+@Table(name = "users")
 @Data
 @EqualsAndHashCode
 @NoArgsConstructor
@@ -21,7 +16,7 @@ import java.util.List;
 public class User {
 
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idUser;
 
     @Column(nullable = false)
@@ -45,8 +40,5 @@ public class User {
 
     @Column(nullable = false)
     private Boolean accountNonLocked = true;
-
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RefreshToken> refreshTokens = new ArrayList<>();
 
 }
