@@ -1,0 +1,62 @@
+<div class="form-container">
+  <h2>{{ isAddMode ? 'Add New Raw Material' : 'Edit Raw Material' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" formControlName="name" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['name'].errors }" />
+      <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+        <div *ngIf="f['name'].errors['required']">Name is required</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea formControlName="description" class="form-control"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col">
+        <label>Stock</label>
+        <input type="number" formControlName="stock" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['stock'].errors }" />
+        <div *ngIf="submitted && f['stock'].errors" class="invalid-feedback">
+          <div *ngIf="f['stock'].errors['required']">Stock is required</div>
+          <div *ngIf="f['stock'].errors['min']">Stock must be positive</div>
+        </div>
+      </div>
+      <div class="form-group col">
+        <label>Reserved Stock</label>
+        <input type="number" formControlName="reservedStock" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['reservedStock'].errors }" />
+        <div *ngIf="submitted && f['reservedStock'].errors" class="invalid-feedback">
+             <div *ngIf="f['reservedStock'].errors['required']">Required</div>
+             <div *ngIf="f['reservedStock'].errors['min']">Must be positive</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col">
+         <label>Min Stock</label>
+         <input type="number" formControlName="stockMin" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['stockMin'].errors }" />
+         <div *ngIf="submitted && f['stockMin'].errors" class="invalid-feedback">
+              <div *ngIf="f['stockMin'].errors['required']">Required</div>
+              <div *ngIf="f['stockMin'].errors['min']">Must be positive</div>
+         </div>
+      </div>
+      <div class="form-group col">
+        <label>Unit</label>
+        <input type="text" formControlName="unit" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['unit'].errors }" placeholder="e.g. kg, liters, pcs"/>
+        <div *ngIf="submitted && f['unit'].errors" class="invalid-feedback">
+          <div *ngIf="f['unit'].errors['required']">Unit is required</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button [disabled]="loading" class="btn btn-primary">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+        Save
+      </button>
+      <a routerLink="/raw-materials" class="btn btn-link">Cancel</a>
+    </div>
+  </form>
+</div>

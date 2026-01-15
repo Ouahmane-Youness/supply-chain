@@ -1,0 +1,65 @@
+<div class="list-container">
+  <div class="header-actions">
+    <h2>Raw Materials</h2>
+    <a routerLink="/raw-materials/new" class="btn btn-primary">Add New Material</a>
+  </div>
+
+  <div class="filters">
+    <div class="search-box">
+      <input type="text" [(ngModel)]="searchTerm" (keyup.enter)="onSearch()" placeholder="Search materials..." class="form-control">
+      <button (click)="onSearch()" class="btn btn-secondary">Search</button>
+    </div>
+    <div class="filter-options">
+       <label class="toggle-switch">
+         <input type="checkbox" [checked]="showLowStock" (change)="toggleLowStock()">
+         <span class="slider round"></span>
+         Show Low Stock Only
+       </label>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">Loading...</div>
+
+  <div class="table-responsive" *ngIf="!loading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Stock</th>
+          <th>Reserved</th>
+          <th>Min Stock</th>
+          <th>Unit</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let material of materials">
+          <td>{{ material.name }}</td>
+          <td>{{ material.stock }}</td>
+          <td>{{ material.reservedStock }}</td>
+          <td>{{ material.stockMin }}</td>
+          <td>{{ material.unit }}</td>
+          <td>
+            <span class="badge" [ngClass]="{'badge-danger': material.lowStock, 'badge-success': !material.lowStock}">
+              {{ material.lowStock ? 'Low Stock' : 'In Stock' }}
+            </span>
+          </td>
+          <td class="actions">
+            <a [routerLink]="['/raw-materials', material.idMaterial]" class="btn btn-sm btn-info">Edit</a>
+            <button (click)="deleteMaterial(material.idMaterial)" class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="materials.length === 0">
+          <td colspan="7" class="text-center">No raw materials found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+     <button [disabled]="currentPage === 0" (click)="onPageChange(currentPage - 1)" class="btn btn-sm">Previous</button>
+     <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+     <button [disabled]="currentPage === totalPages - 1" (click)="onPageChange(currentPage + 1)" class="btn btn-sm">Next</button>
+  </div>
+</div>
