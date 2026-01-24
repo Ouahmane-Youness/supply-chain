@@ -1,0 +1,18 @@
+.form-container { padding: 20px; max-width: 900px; margin: 0 auto; }
+.form-group { margin-bottom: 15px; }
+.form-control { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+.btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; }
+.btn-primary { background-color: #007bff; color: white; }
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-danger { background-color: #dc3545; color: white; }
+.is-invalid { border-color: #dc3545; }
+.invalid-feedback { color: #dc3545; font-size: 0.875em; }
+.form-row, .order-line-row { display: flex; gap: 15px; align-items: flex-end; margin-bottom: 10px; }
+.col { flex: 1; }
+.col-4 { flex: 4; }
+.col-2 { flex: 2; }
+.col-3 { flex: 3; }
+.col-1 { flex: 1; }
+.actions-col { display: flex; align-items: flex-end; padding-bottom: 15px; }
+.mb-3 { margin-bottom: 15px; }
+.form-actions { margin-top: 20px; }

@@ -1,0 +1,47 @@
+<div class="list-container">
+  <div class="header-actions">
+    <h2>Suppliers</h2>
+    <a routerLink="/suppliers/new" class="btn btn-primary">Add New Supplier</a>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">Loading...</div>
+
+  <div class="table-responsive" *ngIf="!loading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Rating</th>
+          <th>Lead Time (days)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let supplier of suppliers">
+          <td>{{ supplier.name }}</td>
+          <td>{{ supplier.contact }}</td>
+          <td>{{ supplier.email }}</td>
+          <td>{{ supplier.phone }}</td>
+          <td>{{ supplier.rating }}</td>
+          <td>{{ supplier.leadTime }}</td>
+          <td class="actions">
+            <a [routerLink]="['/suppliers', supplier.idSupplier]" class="btn btn-sm btn-info">Edit</a>
+            <button (click)="deleteSupplier(supplier.idSupplier)" class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="suppliers.length === 0">
+          <td colspan="7" class="text-center">No suppliers found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+     <button [disabled]="currentPage === 0" (click)="onPageChange(currentPage - 1)" class="btn btn-sm">Previous</button>
+     <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+     <button [disabled]="currentPage === totalPages - 1" (click)="onPageChange(currentPage + 1)" class="btn btn-sm">Next</button>
+  </div>
+</div>

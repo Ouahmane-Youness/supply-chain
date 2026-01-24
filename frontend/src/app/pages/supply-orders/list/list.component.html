@@ -1,0 +1,52 @@
+<div class="list-container">
+  <div class="header-actions">
+    <h2>Supply Orders</h2>
+    <a routerLink="/supply-orders/new" class="btn btn-primary">Create New Order</a>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner">Loading...</div>
+
+  <div class="table-responsive" *ngIf="!loading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Supplier</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Total Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>{{ order.orderNumber }}</td>
+          <td>{{ order.supplier.name }}</td>
+          <td>{{ order.orderDate }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge-success': order.status === 'DELIVERED',
+              'badge-warning': order.status === 'PENDING',
+              'badge-danger': order.status === 'CANCELLED',
+              'badge-info': order.status === 'CONFIRMED'
+            }">{{ order.status }}</span>
+          </td>
+          <td>{{ order.totalAmount | currency }}</td>
+          <td class="actions">
+            <a [routerLink]="['/supply-orders', order.idOrder]" class="btn btn-sm btn-info">View</a>
+            <button (click)="deleteOrder(order.idOrder)" class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="orders.length === 0">
+          <td colspan="6" class="text-center">No orders found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+     <button [disabled]="currentPage === 0" (click)="onPageChange(currentPage - 1)" class="btn btn-sm">Previous</button>
+     <span>Page {{ currentPage + 1 }} of {{ totalPages }}</span>
+     <button [disabled]="currentPage === totalPages - 1" (click)="onPageChange(currentPage + 1)" class="btn btn-sm">Next</button>
+  </div>
+</div>

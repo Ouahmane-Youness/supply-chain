@@ -1,0 +1,72 @@
+<div class="form-container">
+  <h2>{{ isAddMode ? 'Create New Supply Order' : 'View Supply Order' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-row">
+        <div class="form-group col">
+          <label>Order Number</label>
+          <input type="text" formControlName="orderNumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['orderNumber'].errors }" />
+          <div *ngIf="submitted && f['orderNumber'].errors" class="invalid-feedback">
+            <div *ngIf="f['orderNumber'].errors['required']">Order Number is required</div>
+          </div>
+        </div>
+
+        <div class="form-group col">
+          <label>Date</label>
+          <input type="date" formControlName="orderDate" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['orderDate'].errors }" />
+           <div *ngIf="submitted && f['orderDate'].errors" class="invalid-feedback">
+             <div *ngIf="f['orderDate'].errors['required']">Date is required</div>
+           </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+      <label>Supplier</label>
+      <select formControlName="supplierId" class="form-control" [ngClass]="{ 'is-invalid': submitted && f['supplierId'].errors }">
+          <option [ngValue]="null">Select Supplier</option>
+          <option *ngFor="let s of suppliers" [value]="s.idSupplier">{{ s.name }}</option>
+      </select>
+      <div *ngIf="submitted && f['supplierId'].errors" class="invalid-feedback">
+        <div *ngIf="f['supplierId'].errors['required']">Supplier is required</div>
+      </div>
+    </div>
+
+    <h3>Order Items</h3>
+    <div formArrayName="orderLines">
+        <div *ngFor="let line of orderLines.controls; let i=index" [formGroupName]="i" class="order-line-row">
+            <div class="form-group col-4">
+                <label *ngIf="i===0">Raw Material</label>
+                <select formControlName="rawMaterialId" class="form-control">
+                    <option [ngValue]="null">Select Material</option>
+                    <option *ngFor="let m of materials" [value]="m.idMaterial">{{ m.name }} ({{m.unit}})</option>
+                </select>
+            </div>
+            <div class="form-group col-2">
+                <label *ngIf="i===0">Qty</label>
+                <input type="number" formControlName="quantity" class="form-control" placeholder="Qty">
+            </div>
+            <div class="form-group col-3">
+                <label *ngIf="i===0">Unit Price</label>
+                <input type="number" formControlName="unitPrice" class="form-control" placeholder="Price">
+            </div>
+             <div class="form-group col-1 actions-col">
+                 <button type="button" class="btn btn-sm btn-danger remove-btn" (click)="removeLine(i)" *ngIf="orderLines.length > 1 && isAddMode">X</button>
+             </div>
+        </div>
+    </div>
+    
+    <div class="mb-3" *ngIf="isAddMode">
+        <button type="button" class="btn btn-secondary btn-sm" (click)="addLine()">+ Add Item</button>
+    </div>
+
+    <div class="form-actions" *ngIf="isAddMode">
+      <button [disabled]="loading" class="btn btn-primary">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+        Create Order
+      </button>
+      <a routerLink="/supply-orders" class="btn btn-link">Cancel</a>
+    </div>
+    <div class="form-actions" *ngIf="!isAddMode">
+        <a routerLink="/supply-orders" class="btn btn-secondary">Back to List</a>
+    </div>
+  </form>
+</div>
