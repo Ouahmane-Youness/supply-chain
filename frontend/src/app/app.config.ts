@@ -5,11 +5,19 @@ import { routes } from './app.routes';
 
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth.interceptor';
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { customerReducer } from './store/customer/customer.reducer';
+import * as CustomerEffects from './store/customer/customer.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([authInterceptor]))
+    provideHttpClient(withInterceptors([authInterceptor])),
+    provideStore({ customers: customerReducer }),
+    provideEffects(CustomerEffects),
+    // provideStoreDevtools({ maxAge: 25, logOnly: false })
   ]
 };

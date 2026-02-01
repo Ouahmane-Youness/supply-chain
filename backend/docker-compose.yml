@@ -11,6 +11,28 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
+    networks:
+      - supplychain_net
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: supplychain-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://supplychain:5432/db
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: password
+      LOGSTASH_HOST: logstash
+    depends_on:
+      - postgres
+      - logstash
+    networks:
+      - supplychain_net
+    restart: unless-stopped
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.11.1

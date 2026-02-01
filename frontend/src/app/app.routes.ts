@@ -24,6 +24,12 @@ export const routes: Routes = [
   { path: 'supply-orders/new', loadComponent: () => import('./pages/supply-orders/form/form.component').then(m => m.FormComponent), canActivate: [authGuard] },
   { path: 'supply-orders/:id', loadComponent: () => import('./pages/supply-orders/form/form.component').then(m => m.FormComponent), canActivate: [authGuard] },
   
+  // Customers
+  { path: 'delivery/customers', loadComponent: () => import('./pages/customers/list/customer-list.component').then(m => m.CustomerListComponent), canActivate: [authGuard] },
+  { path: 'delivery/customers/new', loadComponent: () => import('./pages/customers/form/customer-form.component').then(m => m.CustomerFormComponent), canActivate: [authGuard] },
+  { path: 'delivery/customers/:id', loadComponent: () => import('./pages/customers/detail/customer-detail.component').then(m => m.CustomerDetailComponent), canActivate: [authGuard] },
+  { path: 'delivery/customers/:id/edit', loadComponent: () => import('./pages/customers/form/customer-form.component').then(m => m.CustomerFormComponent), canActivate: [authGuard] },
+  
   // otherwise redirect to home
   { path: '**', redirectTo: '' }
 ];
